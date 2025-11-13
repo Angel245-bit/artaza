@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leyendas del Ajedrez - Historic.Chess</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    .leyendas-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .leyenda-card {
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid #ffd700;
+      border-radius: 15px;
+      padding: 20px;
+      width: 280px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+      transition: transform 0.4s, box-shadow 0.4s;
+      animation: fadeIn 1s ease;
+    }
+
+    .leyenda-card:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+    }
+
+    .leyenda-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 10px;
+      border-bottom: 2px solid #ffd700;
+      margin-bottom: 15px;
+    }
+
+    .leyenda-card h3 {
+      color: #ffd700;
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .leyenda-card p {
+      font-size: 0.95rem;
+      color: #eee;
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+
+    .btn-ver {
+      display: inline-block;
+      background: linear-gradient(90deg, #ffcc00, #ff9900);
+      color: #111;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-ver:hover {
+      background: linear-gradient(90deg, #0066ff, #00ccff);
+      color: white;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <img class="background-image" src="textura-color-verde-oscuro-grunge_469558-36318.jpg" alt="Fondo verde oscuro" />
+
+ <header>
+        <div class="item"><a href="acerca.html">Historic.Chess</a></div>
+        <div class="item" id="fecha-hora">Fecha y hora</div>
+       <div class="item"><a href="usuario.html">Usuario</a></div>
+  <button id="modo-btn" class="modo-btn">☀️ Modo claro</button>
+        <div class="item">
+            <a href="#" onclick="if(confirm('¿Seguro que querés cerrar sesión?')){ window.location.href='login.html'; }">Cerrar sesión</a>
+        </div>
+    </header>
+
+  <div class="content">
+    <h1>♟️ Leyendas del Ajedrez</h1>
+    <p>Conocé a los grandes maestros que marcaron la historia del tablero.</p>
+
+    <div class="leyendas-container">
+      
+      <div class="leyenda-card">
+        
+        <h3>Bobby Fischer (EE.UU.)</h3>
+        <p>Campeón mundial en 1972, considerado uno de los más talentosos de todos los tiempos. Su victoria sobre Boris Spassky fue un símbolo de la Guerra Fría en el ajedrez.</p>
+        <a href="https://www.chessgames.com/perl/chessplayer?pid=37916" target="_blank" class="btn-ver">Ver partidas</a>
+      </div>
+
+      <div class="leyenda-card">
+       
+        <h3>Garry Kasparov (Rusia)</h3>
+        <p>Dominó el ajedrez mundial durante más de dos décadas. Su duelo con Deep Blue marcó el inicio de la era moderna entre humanos y máquinas.</p>
+        <a href="https://www.chessgames.com/perl/chessplayer?pid=15940" target="_blank" class="btn-ver">Ver partidas</a>
+      </div>
+
+      <div class="leyenda-card">
+       
+        <h3>Magnus Carlsen (Noruega)</h3>
+        <p>Campeón mundial desde 2013 hasta 2023. Famoso por su estilo flexible y su dominio en todas las modalidades: clásico, rápido y blitz.</p>
+        <a href="https://www.chessgames.com/perl/chessplayer?pid=52948" target="_blank" class="btn-ver">Ver partidas</a>
+      </div>
+
+      <div class="leyenda-card">
+        
+        <h3>José Raúl Capablanca (Cuba)</h3>
+        <p>Campeón mundial entre 1921 y 1927. Destacado por su increíble talento natural y su estilo limpio y preciso. Conocido como “el Mozart del ajedrez”.</p>
+        <a href="https://www.chessgames.com/perl/chessplayer?pid=52933" target="_blank" class="btn-ver">Ver partidas</a>
+      </div>
+
+
+
+    </div>
+      <a href="principal.php" class="btn-volver">⬅ Volver a la página principal</a>
+  </div>
+
+  <footer>
+    <p>© 2025 Historic.Chess — Todos los derechos reservados.</p>
+    <p>Desarrollado por <a href="#">Ángel Núñez</a></p>
+  </footer>
+  <script>
+        function actualizarFechaHora() {
+            const ahora = new Date();
+            document.getElementById("fecha-hora").textContent = ahora.toLocaleString("es-AR", {
+                dateStyle: "short",
+                timeStyle: "medium"
+            });
+        }
+        actualizarFechaHora();
+        setInterval(actualizarFechaHora, 1000);
+    </script>
+    <script>
+        // Actualizar fecha y hora
+        function actualizarFechaHora() {
+            const ahora = new Date();
+            document.getElementById("fecha-hora").textContent = ahora.toLocaleString("es-AR", {
+                dateStyle: "short",
+                timeStyle: "medium"
+            });
+        }
+        actualizarFechaHora();
+        setInterval(actualizarFechaHora, 1000);
+
+        // Mostrar datos del usuario logueado
+        const usuario = JSON.parse(localStorage.getItem('usuarioRegistrado'));
+        if (usuario) {
+            document.getElementById("bienvenida").textContent =
+                `Bienvenido, ${usuario.nombre} ${usuario.apellido} (${usuario.usuario})`;
+        } else {
+            document.getElementById("bienvenida").textContent = "Bienvenido a Historic.Chess";
+        }
+    </script>
+    <!-- Botón de música -->
+<div class="music-container">
+  <button id="music-btn" class="music-btn">🎵 Activar Música</button>
+  <audio id="bg-music" loop>
+    <source src="../ajedrez_a/musica/aviator.mp3" type="audio/mpeg">
+    Tu navegador no soporta el elemento de audio.
+  </audio>
+</div>
+
+<script src="script.js"></script>
+<script>
+  const modoBtn = document.getElementById("modo-btn");
+
+  // Cambiar entre modos
+  modoBtn.addEventListener("click", () => {
+      document.body.classList.toggle("modo-claro");
+      if (document.body.classList.contains("modo-claro")) {
+          modoBtn.textContent = "🌙 Modo oscuro";
+          localStorage.setItem("modo", "claro");
+      } else {
+          modoBtn.textContent = "☀️ Modo claro";
+          localStorage.setItem("modo", "oscuro");
+      }
+  });
+
+  // Cargar la preferencia guardada
+  if (localStorage.getItem("modo") === "claro") {
+      document.body.classList.add("modo-claro");
+      modoBtn.textContent = "🌙 Modo oscuro";
+  }
+</script>
+
+</body>
+</html>

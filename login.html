@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión</title>
+  <style>
+    /* ... tus estilos existentes ... */
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" alt="Logo">
+    </div>
+
+    <h2>Iniciar sesión</h2>
+
+    <form action="login.php" method="POST">
+      <label for="usuario">Nombre de usuario</label>
+      <input type="text" id="usuario" name="usuario" placeholder="Tu nombre de usuario" value="<?php echo isset($_GET['usuario']) ? htmlspecialchars($_GET['usuario']) : ''; ?>" required>
+
+      <label for="clave">Contraseña</label>
+      <div class="password-container">
+        <input type="password" id="clave" name="clave" placeholder="Tu contraseña" required>
+        <span class="toggle-password" onclick="togglePassword()">👁️</span>
+      </div>
+
+      <button type="submit" name="login">Entrar</button>
+    </form>
+
+    <p>¿No tienes cuenta? <a href="registro.php">Regístrate aquí</a></p>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const passwordInput = document.getElementById("clave");
+      const toggleIcon = document.querySelector(".toggle-password");
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        toggleIcon.textContent = "🙈";
+      } else {
+        passwordInput.type = "password";
+        toggleIcon.textContent = "👁️";
+      }
+    }
+  </script>
+</body>
+</html>
